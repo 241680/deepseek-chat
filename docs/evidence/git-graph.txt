@@ -1,0 +1,29 @@
+*   8eedc7d (HEAD -> dev, feature/docker-deploy) merge: feature/frontend-chat
+|\  
+| * 6035dad (feature/frontend-chat) feat: chat UI with streaming markdown, reasoning panel, sources, model switch
+|/  
+*   6344e5a merge: feature/frontend-auth
+|\  
+| * ee170fa (feature/frontend-auth) fix: use locally available base images and CN mirrors for build
+| * 58d342d feat: dockerize frontend/backend with compose (mysql+api+nginx)
+|/  
+*   dc6edf2 merge: feature/chat-sse
+|\  
+| * e0f7337 (feature/chat-sse) feat: SSE chat endpoint with partial persistence on disconnect
+|/  
+*   3846391 merge: feature/provider (search fix)
+|\  
+| * 388e347 fix: resolve search providers by name so fallback chain stays testable
+* | eaf8690 merge: feature/provider
+|\| 
+| * 74e0e7a feat: pluggable providers (mock/real) and multi-source web search with fallback
+|/  
+*   0cf022c merge: feature/conversations
+|\  
+| * 1054109 (feature/conversations) feat: conversation CRUD with ownership checks
+|/  
+*   0728cca merge: feature/auth
+|\  
+| * d3bf8e3 (feature/auth) feat: backend scaffold with JWT auth (register/login/me)
+|/  
+* 3545b12 (main) chore: initialize repository with project docs and gitflow baseline

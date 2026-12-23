@@ -1,0 +1,4 @@
+NAME                IMAGE                                                                     COMMAND                   SERVICE    CREATED          STATUS                    PORTS
+deepseek-backend    sha256:552ba562010f0d33d2c18b7719246d2970bf7b3d427d8cfb620b29706f0fdd84   "uvicorn app.main:ap…"   backend    9 minutes ago    Up 9 minutes              8000/tcp
+deepseek-db         mysql:8                                                                   "docker-entrypoint.s…"   db         21 minutes ago   Up 21 minutes (healthy)   3306/tcp, 33060/tcp
+deepseek-frontend   deepseek-chat-frontend                                                    "/docker-entrypoint.…"   frontend   3 minutes ago    Up 3 minutes              0.0.0.0:8080->80/tcp, [::]:8080->80/tcp

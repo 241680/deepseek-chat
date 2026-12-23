@@ -1,0 +1,2 @@
+deepseek-chat-backend:latest                         d20840bc4677        336MB         73.9MB   U    
+deepseek-chat-frontend:latest                        b6105a0ed9bd        102MB         28.7MB   U    
