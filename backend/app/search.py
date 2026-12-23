@@ -43,6 +43,37 @@ def _strip_tags(text: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()
 
 
+async def _so360(query: str) -> list[dict]:
+    """360 搜索：中文查询相关性最好，结果块带 data-mdurl 直链。"""
+    async with httpx.AsyncClient(timeout=12.0, headers=UA, follow_redirects=True) as client:
+        r = await client.get("https://www.so.com/s", params={"q": query})
+        r.raise_for_status()
+
+    blocks = re.split(r'<li class="res-list', r.text)[1:]
+    sources: list[dict] = []
+    for block in blocks:
+        title = _strip_tags(re.search(r"<h3[^>]*>(.*?)</h3>", block, re.S).group(1)) if re.search(r"<h3[^>]*>(.*?)</h3>", block, re.S) else ""
+        url = ""
+        m_direct = re.search(r'data-mdurl="([^"]+)"', block)
+        if m_direct:
+            url = html.unescape(m_direct.group(1))
+        else:
+            m_href = re.search(r'<h3[^>]*>.*?<a[^>]+href="([^"]+)"', block, re.S)
+            if m_href:
+                url = html.unescape(m_href.group(1))
+        snippet = ""
+        m_desc = re.search(r'<p class="res-desc"[^>]*>(.*?)</p>', block, re.S)
+        if m_desc:
+            snippet = _strip_tags(m_desc.group(1))[:220]
+        if title and url.startswith("http"):
+            sources.append({"title": title[:90], "url": url, "snippet": snippet})
+        if len(sources) >= 4:
+            break
+    if not sources:
+        raise ValueError("360: no parseable results")
+    return sources
+
+
 async def _bing(query: str) -> list[dict]:
     async with httpx.AsyncClient(timeout=10.0, headers=UA, follow_redirects=True) as client:
         r = await client.get(
@@ -128,13 +159,14 @@ async def _duckduckgo(query: str) -> list[dict]:
 
 
 PROVIDER_FNS: dict[str, str] = {
+    "so360": "_so360",
     "bing": "_bing",
     "wikipedia": "_wikipedia",
     "duckduckgo": "_duckduckgo",
 }
 
 
-async def search_web(query: str, preferred: str = "bing") -> dict:
+async def search_web(query: str, preferred: str = "so360") -> dict:
     """按序尝试搜索源；失败记录到 errors 并降级到下一个，最终回落本地条目。"""
     if preferred == "local":
         return {
@@ -144,7 +176,7 @@ async def search_web(query: str, preferred: str = "bing") -> dict:
             "errors": ["local: configured"],
         }
 
-    chain = ["bing", "wikipedia", "duckduckgo"]
+    chain = ["so360", "bing", "wikipedia", "duckduckgo"]
     if preferred in chain:
         chain.remove(preferred)
         chain.insert(0, preferred)

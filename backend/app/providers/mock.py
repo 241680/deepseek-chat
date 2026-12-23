@@ -71,7 +71,7 @@ def _answer_for(question: str, web: bool, sources: list[dict]) -> str:
 
 
 class MockProvider(Provider):
-    def __init__(self, search_provider: str = "bing", delay: float = 0.04):
+    def __init__(self, search_provider: str = "so360", delay: float = 0.04):
         self.search_provider = search_provider
         self.delay = delay
 
