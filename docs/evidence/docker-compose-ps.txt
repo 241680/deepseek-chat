@@ -1,0 +1,4 @@
+NAME                SERVICE    STATUS                 PORTS
+deepseek-backend    backend    Up 2 hours             8000/tcp
+deepseek-db         db         Up 2 hours (healthy)   3306/tcp, 33060/tcp
+deepseek-frontend   frontend   Up 2 hours             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
