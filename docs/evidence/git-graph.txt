@@ -1,4 +1,9 @@
-*   8eedc7d (HEAD -> dev, feature/docker-deploy) merge: feature/frontend-chat
+*   524cd67 (HEAD -> dev) merge: feature/docs-evidence
+|\  
+| * 13b36e7 (feature/docs-evidence) fix: add missing scripts and test deps for acceptance
+|/  
+* 47dae76 docs: evidence archive (git graph, docker ps, CI-free screenshots)
+*   8eedc7d (feature/docker-deploy) merge: feature/frontend-chat
 |\  
 | * 6035dad (feature/frontend-chat) feat: chat UI with streaming markdown, reasoning panel, sources, model switch
 |/  
