@@ -127,10 +127,10 @@ async def _duckduckgo(query: str) -> list[dict]:
     return sources
 
 
-PROVIDER_FNS = {
-    "bing": _bing,
-    "wikipedia": _wikipedia,
-    "duckduckgo": _duckduckgo,
+PROVIDER_FNS: dict[str, str] = {
+    "bing": "_bing",
+    "wikipedia": "_wikipedia",
+    "duckduckgo": "_duckduckgo",
 }
 
 
@@ -152,7 +152,8 @@ async def search_web(query: str, preferred: str = "bing") -> dict:
     errors: list[str] = []
     for name in chain:
         try:
-            sources = await PROVIDER_FNS[name](query)
+            fn = globals()[PROVIDER_FNS[name]]
+            sources = await fn(query)
             return {
                 "sources": sources,
                 "provider": name,
