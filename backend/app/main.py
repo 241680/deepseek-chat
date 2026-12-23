@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 
 from .config import settings
 from .db import Base, engine
-from .routers import auth, conversations
+from .routers import auth, chat, conversations, meta
 
 logging.basicConfig(level=logging.INFO)
 
@@ -50,3 +50,5 @@ def health():
 
 app.include_router(auth.router)
 app.include_router(conversations.router)
+app.include_router(chat.router)
+app.include_router(meta.router)
