@@ -1,0 +1,15 @@
+=== docker compose ps ===
+NAME                SERVICE    STATUS                 PORTS
+deepseek-backend    backend    Up 5 hours             8000/tcp
+deepseek-db         db         Up 5 hours (healthy)   3306/tcp, 33060/tcp
+deepseek-frontend   frontend   Up 5 hours             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+
+=== docker images (deepseek) ===
+REPOSITORY                              TAG                SIZE      CREATED
+deepseek-chat-frontend                  latest             102MB     5 hours ago
+deepseek-chat-backend                   latest             336MB     6 hours ago
+
+=== compose services ===
+db
+backend
+frontend
