@@ -7,7 +7,7 @@
 ```bash
 # backend/.env
 PROVIDER_MODE=mock          # mock | real
-SEARCH_PROVIDER=wikipedia   # wikipedia | duckduckgo | local
+SEARCH_PROVIDER=bing        # bing | wikipedia | duckduckgo | local
 DEEPSEEK_API_KEY=           # 仅 PROVIDER_MODE=real 时需要
 ```
 

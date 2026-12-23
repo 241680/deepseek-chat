@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expire_days: int = 7
     provider_mode: str = "mock"  # mock | real
-    search_provider: str = "wikipedia"  # wikipedia | duckduckgo | local
+    search_provider: str = "bing"  # bing | wikipedia | duckduckgo | local
     deepseek_api_key: str = ""
     deepseek_base_url: str = "https://api.deepseek.com"
     cors_origins: str = "http://localhost:5173,http://localhost:8080,http://127.0.0.1:5173"
