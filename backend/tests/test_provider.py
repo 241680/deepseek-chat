@@ -62,10 +62,11 @@ def test_search_falls_back_to_local(monkeypatch):
     async def boom(*a, **k):
         raise RuntimeError("network down")
 
+    monkeypatch.setattr("app.search._so360", boom)
     monkeypatch.setattr("app.search._bing", boom)
     monkeypatch.setattr("app.search._wikipedia", boom)
     monkeypatch.setattr("app.search._duckduckgo", boom)
-    result = asyncio.run(search_web("deepseek", "bing"))
+    result = asyncio.run(search_web("deepseek", "so360"))
     assert result["provider"] == "local"
     assert result["degraded"] is True
     assert result["sources"] == LOCAL_FALLBACK

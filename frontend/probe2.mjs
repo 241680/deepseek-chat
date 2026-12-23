@@ -1,0 +1,36 @@
+import { chromium } from 'playwright'
+const S = 'C:/Users/24168/Desktop/李亚东技能/deepseek-chat/docs/evidence'
+const browser = await chromium.launch()
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+const errs = []
+page.on('pageerror', e => errs.push('ERR: ' + e.message))
+await page.goto('http://localhost:5173/', { waitUntil: 'networkidle' })
+await page.getByText('还没有账号？去注册').click()
+const u = 'q' + Date.now().toString().slice(-6)
+await page.getByLabel('用户名').fill(u)
+await page.getByLabel('密码').fill('secret123')
+await page.getByRole('button', { name: '注册并登录' }).click()
+await page.waitForSelector('.sidebar')
+await page.getByText('＋ 新建对话').click()
+await page.getByRole('button', { name: /深度思考/ }).click()
+await page.getByRole('button', { name: /联网搜索/ }).click()
+await page.locator('textarea').fill('解释一下 SSE 和 WebSocket 的区别')
+await page.getByRole('button', { name: /发送/ }).click()
+
+await page.waitForSelector('.reasoning', { timeout: 20000 })
+await page.waitForTimeout(1200)
+console.log('mid-stream reasoning len:', (await page.locator('.reasoning-body').textContent())?.length)
+await page.screenshot({ path: `${S}/06-thinking-streaming.png` })
+
+await page.waitForSelector('.sources', { timeout: 30000 })
+await page.waitForTimeout(600)
+const srcCount = await page.locator('.source-list a').count()
+console.log('sources rendered:', srcCount)
+await page.screenshot({ path: `${S}/07-sources.png` })
+
+await page.waitForFunction(() => !document.querySelector('.send.stop'), { timeout: 90000 })
+await page.waitForTimeout(1200)
+console.log('reasoning panels:', await page.locator('.reasoning').count(), 'cite marks:', await page.locator('.cite').count())
+await page.screenshot({ path: `${S}/08-thinking-search-full.png` })
+console.log('ERRs:', errs.length ? errs : 'none')
+await browser.close()
