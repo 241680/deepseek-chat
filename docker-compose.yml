@@ -25,7 +25,7 @@ services:
       DATABASE_URL: mysql+pymysql://${MYSQL_USER:-deepseek}:${MYSQL_PASSWORD:-deepseek123}@db:3306/${MYSQL_DATABASE:-deepseek_chat}?charset=utf8mb4
       JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me-32bytes-minimum-length!}
       PROVIDER_MODE: ${PROVIDER_MODE:-mock}
-      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-so360}
+      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-knowledge}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
     depends_on:
